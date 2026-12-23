@@ -4,6 +4,7 @@ import EmployeeTable from './components/EmployeeTable';
 import SearchBar from './components/SearchBar';
 import DepartmentFilter from './components/DepartmentFilter';
 import RerenderDemo from './components/RerenderDemo';
+import StatsPanel from './components/StatsPanel';
 
 const allEmployees = generateEmployees(1000);
 
@@ -53,6 +54,9 @@ export default function App() {
           Showing {filtered.length} of {allEmployees.length} employees
         </span>
       </div>
+
+      <p className="section-title">Department Statistics</p>
+      <StatsPanel employees={filtered} />
 
       <RerenderDemo label="Unoptimized" />
 
