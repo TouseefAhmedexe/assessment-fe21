@@ -146,4 +146,4 @@ The `update` duration will be much lower than `mount` once memoization kicks in 
 | SalaryFilter | `React.memo` | Yes | Receives stable `onChange` from `useCallback` |
 | Pagination | `React.memo` | Yes | Receives stable `onPage` / `onPageSize` callbacks |
 | SearchBar | none | No | Single input element — memo overhead equals or exceeds re-render cost |
-| DepartmentFilter | none | No | Eight static options — cheaper to re-render than to compare |
+| DepartmentFilter | none | No | Eight static options — cheaper to re-render than to compare |.
