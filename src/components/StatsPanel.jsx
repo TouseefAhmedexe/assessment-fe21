@@ -1,21 +1,25 @@
+import { memo, useMemo } from 'react';
+
 function StatsPanel({ employees }) {
-  const stats = {};
+  const rows = useMemo(() => {
+    const stats = {};
 
-  for (const emp of employees) {
-    if (!stats[emp.department]) {
-      stats[emp.department] = { count: 0, totalSalary: 0, totalRating: 0 };
+    for (const emp of employees) {
+      if (!stats[emp.department]) {
+        stats[emp.department] = { count: 0, totalSalary: 0, totalRating: 0 };
+      }
+      stats[emp.department].count += 1;
+      stats[emp.department].totalSalary += emp.salary;
+      stats[emp.department].totalRating += emp.rating;
     }
-    stats[emp.department].count += 1;
-    stats[emp.department].totalSalary += emp.salary;
-    stats[emp.department].totalRating += emp.rating;
-  }
 
-  const rows = Object.entries(stats).map(([dept, data]) => ({
-    department: dept,
-    count: data.count,
-    avgSalary: Math.round(data.totalSalary / data.count),
-    avgRating: (data.totalRating / data.count).toFixed(1),
-  }));
+    return Object.entries(stats).map(([dept, data]) => ({
+      department: dept,
+      count: data.count,
+      avgSalary: Math.round(data.totalSalary / data.count),
+      avgRating: (data.totalRating / data.count).toFixed(1),
+    }));
+  }, [employees]);
 
   if (rows.length === 0) {
     return null;
@@ -44,4 +48,4 @@ function StatsPanel({ employees }) {
   );
 }
 
-export default StatsPanel;
+export default memo(StatsPanel);

@@ -1,15 +1,17 @@
-function EmployeeTable({ employees, sortKey, sortOrder, onSort }) {
-  const columns = [
-    { key: 'id',             label: 'ID' },
-    { key: 'name',           label: 'Name' },
-    { key: 'department',     label: 'Department' },
-    { key: 'position',       label: 'Position' },
-    { key: 'salary',         label: 'Salary' },
-    { key: 'age',            label: 'Age' },
-    { key: 'yearsAtCompany', label: 'Years' },
-    { key: 'rating',         label: 'Rating' },
-  ];
+import { memo } from 'react';
 
+const columns = [
+  { key: 'id',             label: 'ID' },
+  { key: 'name',           label: 'Name' },
+  { key: 'department',     label: 'Department' },
+  { key: 'position',       label: 'Position' },
+  { key: 'salary',         label: 'Salary' },
+  { key: 'age',            label: 'Age' },
+  { key: 'yearsAtCompany', label: 'Years' },
+  { key: 'rating',         label: 'Rating' },
+];
+
+function EmployeeTable({ employees, sortKey, sortOrder, onSort }) {
   function getSortIndicator(key) {
     if (sortKey !== key) return '';
     return sortOrder === 'asc' ? ' ▲' : ' ▼';
@@ -50,4 +52,4 @@ function EmployeeTable({ employees, sortKey, sortOrder, onSort }) {
   );
 }
 
-export default EmployeeTable;
+export default memo(EmployeeTable);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import generateEmployees from './data/generateEmployees';
 import EmployeeTable from './components/EmployeeTable';
 import SearchBar from './components/SearchBar';
@@ -14,31 +14,36 @@ export default function App() {
   const [sortKey, setSortKey] = useState('id');
   const [sortOrder, setSortOrder] = useState('asc');
 
-  function handleSort(key) {
-    if (sortKey === key) {
-      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortKey(key);
-      setSortOrder('asc');
-    }
-  }
-
-  const filtered = allEmployees
-    .filter((emp) => {
-      const matchesDept = department === 'All' || emp.department === department;
-      const matchesSearch = emp.name.toLowerCase().includes(search.toLowerCase());
-      return matchesDept && matchesSearch;
-    })
-    .sort((a, b) => {
-      const valA = a[sortKey];
-      const valB = b[sortKey];
-      if (typeof valA === 'string') {
-        return sortOrder === 'asc'
-          ? valA.localeCompare(valB)
-          : valB.localeCompare(valA);
+  const handleSort = useCallback(
+    (key) => {
+      if (sortKey === key) {
+        setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+      } else {
+        setSortKey(key);
+        setSortOrder('asc');
       }
-      return sortOrder === 'asc' ? valA - valB : valB - valA;
-    });
+    },
+    [sortKey]
+  );
+
+  const filtered = useMemo(() => {
+    return allEmployees
+      .filter((emp) => {
+        const matchesDept = department === 'All' || emp.department === department;
+        const matchesSearch = emp.name.toLowerCase().includes(search.toLowerCase());
+        return matchesDept && matchesSearch;
+      })
+      .sort((a, b) => {
+        const valA = a[sortKey];
+        const valB = b[sortKey];
+        if (typeof valA === 'string') {
+          return sortOrder === 'asc'
+            ? valA.localeCompare(valB)
+            : valB.localeCompare(valA);
+        }
+        return sortOrder === 'asc' ? valA - valB : valB - valA;
+      });
+  }, [search, department, sortKey, sortOrder]);
 
   return (
     <div className="app">
@@ -58,7 +63,7 @@ export default function App() {
       <p className="section-title">Department Statistics</p>
       <StatsPanel employees={filtered} />
 
-      <RerenderDemo label="Unoptimized" />
+      <RerenderDemo label="Optimized" />
 
       <EmployeeTable
         employees={filtered}

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { memo, useRef } from 'react';
 
 function RerenderDemo({ label }) {
   const renderCount = useRef(0);
@@ -6,14 +6,14 @@ function RerenderDemo({ label }) {
 
   return (
     <div className="demo-box">
-      <h2>Re-render Demo (Unoptimized)</h2>
+      <h2>Re-render Demo (Optimized with React.memo)</h2>
       <p>
-        This component receives no props that change when you type in the search
-        box or change the department filter, yet it re-renders every time the
-        parent App re-renders.
+        This component is now wrapped with React.memo. Its only prop is the
+        string &quot;Optimized&quot;, which never changes. So it will not re-render when
+        you type in the search box or change the department filter.
       </p>
       <p>
-        Type in the search box or change the filter to watch the counter go up.
+        Type in the search box or change the filter — the counter stays at 1.
       </p>
       <div className="render-counter">
         {label} render count: {renderCount.current}
@@ -22,4 +22,4 @@ function RerenderDemo({ label }) {
   );
 }
 
-export default RerenderDemo;
+export default memo(RerenderDemo);
