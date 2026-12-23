@@ -3,6 +3,7 @@ import generateEmployees from './data/generateEmployees';
 import EmployeeTable from './components/EmployeeTable';
 import SearchBar from './components/SearchBar';
 import DepartmentFilter from './components/DepartmentFilter';
+import RerenderDemo from './components/RerenderDemo';
 
 const allEmployees = generateEmployees(1000);
 
@@ -52,6 +53,8 @@ export default function App() {
           Showing {filtered.length} of {allEmployees.length} employees
         </span>
       </div>
+
+      <RerenderDemo label="Unoptimized" />
 
       <EmployeeTable
         employees={filtered}
