@@ -1,12 +1,17 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, Profiler } from 'react';
 import generateEmployees from './data/generateEmployees';
 import EmployeeTable from './components/EmployeeTable';
 import SearchBar from './components/SearchBar';
 import DepartmentFilter from './components/DepartmentFilter';
 import RerenderDemo from './components/RerenderDemo';
 import StatsPanel from './components/StatsPanel';
+import OptimizationNotes from './components/OptimizationNotes';
 
 const allEmployees = generateEmployees(1000);
+
+function onRenderCallback(id, phase, actualDuration) {
+  console.log(`[Profiler] ${id} — ${phase} — ${actualDuration.toFixed(2)}ms`);
+}
 
 export default function App() {
   const [search, setSearch] = useState('');
@@ -61,16 +66,22 @@ export default function App() {
       </div>
 
       <p className="section-title">Department Statistics</p>
-      <StatsPanel employees={filtered} />
+      <Profiler id="StatsPanel" onRender={onRenderCallback}>
+        <StatsPanel employees={filtered} />
+      </Profiler>
 
       <RerenderDemo label="Optimized" />
 
-      <EmployeeTable
-        employees={filtered}
-        sortKey={sortKey}
-        sortOrder={sortOrder}
-        onSort={handleSort}
-      />
+      <Profiler id="EmployeeTable" onRender={onRenderCallback}>
+        <EmployeeTable
+          employees={filtered}
+          sortKey={sortKey}
+          sortOrder={sortOrder}
+          onSort={handleSort}
+        />
+      </Profiler>
+
+      <OptimizationNotes />
     </div>
   );
 }
