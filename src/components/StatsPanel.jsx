@@ -1,6 +1,17 @@
 import { memo, useMemo } from 'react';
 
-function StatsPanel({ employees }) {
+const deptColors = {
+  Engineering: '#3b82f6',
+  Marketing:   '#f59e0b',
+  Sales:       '#10b981',
+  HR:          '#8b5cf6',
+  Finance:     '#ef4444',
+  Operations:  '#f97316',
+  Design:      '#ec4899',
+  Legal:       '#6366f1',
+};
+
+function StatsPanel({ employees, activeDept, onDeptClick }) {
   const rows = useMemo(() => {
     const stats = {};
 
@@ -21,29 +32,48 @@ function StatsPanel({ employees }) {
     }));
   }, [employees]);
 
-  if (rows.length === 0) {
-    return null;
-  }
+  if (rows.length === 0) return null;
 
   return (
     <div className="stats-grid">
-      {rows.map((row) => (
-        <div key={row.department} className="stat-card">
-          <h3>{row.department}</h3>
-          <div className="stat-row">
-            <span>Employees</span>
-            <span>{row.count}</span>
+      {rows.map((row) => {
+        const color = deptColors[row.department] || '#64748b';
+        const isActive = activeDept === row.department;
+        return (
+          <div
+            key={row.department}
+            className={`stat-card ${isActive ? 'stat-card-active' : ''}`}
+            style={{ borderTopColor: color }}
+            onClick={() => onDeptClick(row.department)}
+          >
+            <div className="stat-card-header">
+              <span className="stat-dept-dot" style={{ backgroundColor: color }} />
+              <h3>{row.department}</h3>
+            </div>
+            <div className="stat-row">
+              <span>Employees</span>
+              <span className="stat-num">{row.count}</span>
+            </div>
+            <div className="stat-row">
+              <span>Avg Salary</span>
+              <span className="stat-num">${row.avgSalary.toLocaleString()}</span>
+            </div>
+            <div className="stat-row">
+              <span>Avg Rating</span>
+              <span className="stat-num">{row.avgRating} ★</span>
+            </div>
+            <div className="stat-bar-track">
+              <div
+                className="stat-bar-fill"
+                style={{
+                  width: `${Math.min(100, (row.count / 200) * 100)}%`,
+                  backgroundColor: color,
+                }}
+              />
+            </div>
           </div>
-          <div className="stat-row">
-            <span>Avg Salary</span>
-            <span>${row.avgSalary.toLocaleString()}</span>
-          </div>
-          <div className="stat-row">
-            <span>Avg Rating</span>
-            <span>{row.avgRating}</span>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
