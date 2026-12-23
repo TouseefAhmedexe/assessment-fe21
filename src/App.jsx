@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import generateEmployees from './data/generateEmployees';
 import EmployeeTable from './components/EmployeeTable';
+import SearchBar from './components/SearchBar';
+import DepartmentFilter from './components/DepartmentFilter';
 
 const allEmployees = generateEmployees(1000);
 
@@ -43,8 +45,12 @@ export default function App() {
         <p>Total employees: {allEmployees.length}</p>
       </div>
 
-      <div className="result-count" style={{ marginBottom: '12px' }}>
-        Showing {filtered.length} of {allEmployees.length} employees
+      <div className="controls">
+        <SearchBar value={search} onChange={setSearch} />
+        <DepartmentFilter value={department} onChange={setDepartment} />
+        <span className="result-count">
+          Showing {filtered.length} of {allEmployees.length} employees
+        </span>
       </div>
 
       <EmployeeTable
